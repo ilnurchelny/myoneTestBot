@@ -1,30 +1,51 @@
+from telegram.ext import Updater, CommandHandler, MessageHandler, Filters
 
+ 
 
-from telegram import Update
-from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
+def start(update, context):
 
-# Вставьте сюда токен, который дал @BotFather
-BOT_TOKEN = "8286526566:AAF86olcFs45zhFmdN5T-aCHx46BH7ul5vo"
+    update.message.reply_text('Привет! Как дела?')
 
-# Функция, которая будет обрабатывать команду /start
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text('Привет! Я бот. Напиши мне что-нибудь!')
+ 
 
-# Функция, которая будет отвечать на любое текстовое сообщение
-async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_text = update.message.text
-    await update.message.reply_text(f'Вы написали: {user_text}')
+def echo(update, context):
+
+    text = update.message.text.lower()
+
+    if 'хорошо' in text or 'отлично' in text:
+
+        update.message.reply_text('Рад это слышать! 😊')
+
+    elif 'плохо' in text or 'не очень' in text:
+
+        update.message.reply_text('Надеюсь, скоро станет лучше! 💪')
+
+    else:
+
+        update.message.reply_text('Спасибо, что написал!!!')
+
+ 
 
 def main():
-    # Создаем приложение и передаем ему токен
-    application = Application.builder().token(BOT_TOKEN).build()
 
-    # Добавляем обработчики команд и сообщений
-    application.add_handler(CommandHandler("start", start))
-    application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, echo))
+    updater = Updater("8286526566:AAF86olcFs45zhFmdN5T-aCHx46BH7ul5vo", use_context=True)
 
-    # Запускаем бота на постоянный опрос серверов Telegram
-    application.run_polling()
+    dp = updater.dispatcher
+
+ 
+
+    dp.add_handler(CommandHandler("start", start))
+
+    dp.add_handler(MessageHandler(Filters.text & ~Filters.command, echo))
+
+ 
+
+    updater.start_polling()
+
+    updater.idle()
+
+ 
 
 if __name__ == '__main__':
+
     main()
